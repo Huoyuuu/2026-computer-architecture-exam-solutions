@@ -9,7 +9,8 @@
 #let print-mode = sys.inputs.at("screen", default: none) == none
 #let pc(a, b) = if print-mode { a } else { b }
 // 验证材料（推迟原因、逐拍时序、核对表、穷举证明等）：屏幕版显示，打印版不印
-#let verify(body) = if print-mode { none } else { body }
+#let detailed = sys.inputs.at("detail", default: "0") == "1"
+#let verify(body) = if detailed or not print-mode { body }
 // 打印版把图缩小，屏幕版原样
 #let fig-scale(body) = if print-mode { scale(70%, reflow: true, body) } else { body }
 // 打印版排双栏，屏幕版原样
@@ -177,8 +178,8 @@
   width: 100%, breakable: false, sticky: true, above: pc(1.3em, 2.2em), below: pc(0.7em, 1.2em),
   stroke: 0.4pt + black,
   stack(
-    block(width: 100%, fill: luma(64), inset: (x: 7pt, y: 4pt),
-      text(size: 9pt, weight: "bold", fill: white, title)),
+    block(width: 100%, fill: if detailed { luma(235) } else { luma(64) }, inset: (x: 7pt, y: 4pt),
+      text(size: 9pt, weight: "bold", fill: if detailed { black } else { white }, title)),
     block(width: 100%, inset: pc((x: 6pt, y: 5pt), (x: 9pt, y: 8pt)), text(size: pc(8.5pt, 10pt), body)),
   ),
 )

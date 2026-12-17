@@ -91,10 +91,10 @@
 #let exam-q(id, no, lbl: none, with-head: true) = {
   let (q, head) = find-q(id, no)
   let title = [#exam-name(id)#h(0.5em)#no-name(q.at("disp", default: no))#if q.at("score", default: none) != none [#h(0.5em)#q.score 分]]
-  [#metadata((exam: id, no: no))<used-q>]
+  let anchor = [#metadata((exam: id, no: no))<used-q>]
   if lbl != none [#metadata(none)#lbl]
   let body = if print-mode { strip-blank-tables(q.body) } else { q.body }
-  prob(title, [#if with-head and head != none [#head \ ]#body#if q.at("oos", default: none) != none [#h(0.4em)#box(stroke: 0.5pt, inset: (x: 2pt, y: 1pt), text(size: 8pt, weight: "bold")[#q.oos 不考])]])
+  prob(anchor + title, [#if with-head and head != none [#head \ ]#body#if q.at("oos", default: none) != none [#h(0.4em)#box(stroke: 0.5pt, inset: (x: 2pt, y: 1pt), text(size: 8pt, weight: "bold")[#q.oos 不考])]])
 }
 
 // 同类题：和上面那道 exam-q 题目相同或基本相同的其他年份。成品里不显示，只记下“已覆盖”，供 scripts/coverage.py 检查。
@@ -103,7 +103,7 @@
   let ps = pairs.pos()
   for (id, no) in ps {
     let _ = find-q(id, no)
-    [#metadata((exam: id, no: no))<used-q>]
+    [#metadata((exam: id, no: no, alias: true))<used-q>]
   }
 
 }

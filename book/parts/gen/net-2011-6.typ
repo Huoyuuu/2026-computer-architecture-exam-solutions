@@ -20,14 +20,14 @@ $p$：$0 -> 1$，$1 -> 6$，$6 -> 4$，$4 -> 7$，$7 -> 0$，$2 -> 5$，$5 -> 2$
 )
 
 #step[通过网络的情况]
-红圈是两条路径争用同一输出端的位置。
+#if detailed [实线从 0–3 号入口出发，虚线从 4–7 号入口出发。圆圈标出争用的输出端。] else [红圈是两条路径争用同一输出端的位置。]
 
 #align(center, cetz.canvas({
   import cetz.draw: *
   let y(i) = -0.6 * i
   let shuf(i) = calc.rem(2 * i, 8) + calc.quo(i, 4)
   let p = (1, 6, 5, 3, 7, 2, 4, 0)
-  let cols = (blue, olive, orange, purple, teal, maroon, navy, green.darken(30%))
+  let cols = if detailed { (black, luma(100), luma(65), black, luma(110), black, luma(80), luma(45)) } else { (blue, olive, orange, purple, teal, maroon, navy, green.darken(30%)) }
   for (x0, x1) in ((0.3, 1.5), (2.5, 4.5), (5.5, 7.5)) {
     for i in range(8) {
       line((x0, y(i)), (x1, y(shuf(i))), stroke: 0.4pt + luma(200))
@@ -57,10 +57,11 @@ $p$：$0 -> 1$，$1 -> 6$，$6 -> 4$，$4 -> 7$，$7 -> 0$，$2 -> 5$，$5 -> 2$
       l = o
     }
     pts.push((9, y(d)))
-    line(..pts, stroke: 0.9pt + cols.at(s))
+    let style = if detailed and s >= 4 { (paint: cols.at(s), thickness: 0.9pt, dash: "dashed") } else { 0.9pt + cols.at(s) }
+    line(..pts, stroke: style)
   }
   for (x, i) in ((2.5, 5), (2.5, 6), (5.5, 2), (5.5, 5),) {
-    circle((x, y(i)), radius: 0.13, stroke: 1pt + red)
+    circle((x, y(i)), radius: 0.13, stroke: 1pt + (if detailed {black} else {red}))
   }
 }))
 

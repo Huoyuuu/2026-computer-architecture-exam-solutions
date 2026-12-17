@@ -1,3 +1,7 @@
+[下载历年真题详解·开卷黑白版（77 页）](解析版/高性能计算机体系结构_历年真题详解_开卷黑白版.pdf?raw=1)
+
+第 1 页按题干关键词查找，第 2 页按年份和题号查找。全书收录 14 套试卷的 159 道题，附逐拍调度、循环展开推导和原卷勘误，按 A4 单面打印。
+
 ![首页](assets/preview.png)
 ![真题解答](assets/preview-solution.png)
 ![历年试卷数字版](assets/preview-exam.png)
@@ -29,7 +33,9 @@
 
 ## 编译
 
-装好 Typst 和 Python 后
+Windows 安装 Typst 和 uv 后，运行 `build-detail.bat` 生成开卷黑白版。
+
+原版试卷和参考解析使用 Python 和 Typst 编译。
 
 ```
 python scripts/gen_all.py
